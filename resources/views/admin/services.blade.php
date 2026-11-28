@@ -18,7 +18,7 @@
         /* Header */
         .admin-header { text-align: center; margin-bottom: 30px; }
         .admin-header h2 { color: #0f172a; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-        .admin-header p { color: #64748b; font-size: 14px; }
+        .admin-header p { color: #475b76; font-size: 14px; }
 
         /* Form Groups */
         .form-group { margin-bottom: 20px; }
