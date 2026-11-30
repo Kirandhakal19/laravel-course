@@ -7,38 +7,45 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- Google Font for that modern look -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/bitmap.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bitmap.css') }}?v=2">
 </head>
 <body id="top">
 
-    <!-- HEADER -->
+        <!-- HEADER -->
     <header class="bitmap-header">
-        <div class="container header-inner">
+        <div class="container header-inner" style="display: flex; align-items: center; justify-content: space-between; height: 80px;">
+            
+            <!-- 1. LOGO (Left) -->
             <div class="logo">
                 <a href="/bitmap">
-                    <!-- Change src to your logo image -->
                     <img src="{{ asset('images/logo.png') }}" alt="Bitmap Logo" style="height: 45px;">
                 </a>
             </div>
             
+            <!-- 2. MOBILE MENU TOGGLE -->
             <div class="nav-toggle" id="navToggle">
                 <i class="fas fa-bars"></i>
             </div>
 
+            <!-- 3. NAVIGATION (Center) -->
             <nav class="main-nav" id="mainNav" style="display: flex; justify-content: center; align-items: center; flex-grow: 1;">
-        <ul style="display: flex; flex-direction: row; gap: 30px; list-style: none; margin: 0; padding: 0;">
-        <li><a href="#top" style="text-decoration: none; color: #1e293b; font-weight: 600;">Home</a></li>
-        <li><a href="#about" style="text-decoration: none; color: #1e293b; font-weight: 600;">About Us</a></li>
-        <li><a href="#services" style="text-decoration: none; color: #1e293b; font-weight: 600;">Services</a></li>
-        <li><a href="#projects" style="text-decoration: none; color: #1e293b; font-weight: 600;">Projects</a></li>
-        <li><a href="#blogs" style="text-decoration: none; color: #1e293b; font-weight: 600;">Blogs</a></li>
-        <li><a href="#contact" style="text-decoration: none; color: #1e293b; font-weight: 600;">Contact Us</a></li>
-        </ul>
-     </nav>
+                <ul style="display: flex; flex-direction: row; gap: 30px; list-style: none; margin: 0; padding: 0;">
+                    <li><a href="#top" style="text-decoration: none; color: #1e293b; font-weight: 600;">Home</a></li>
+                    <li><a href="#about" style="text-decoration: none; color: #1e293b; font-weight: 600;">About Us</a></li>
+                    <li><a href="#services" style="text-decoration: none; color: #1e293b; font-weight: 600;">Services</a></li>
+                    <li><a href="#projects" style="text-decoration: none; color: #1e293b; font-weight: 600;">Projects</a></li>
+                    <li><a href="#blogs" style="text-decoration: none; color: #1e293b; font-weight: 600;">Blogs</a></li>
+                    <li><a href="#contact" style="text-decoration: none; color: #1e293b; font-weight: 600;">Contact Us</a></li>
+                </ul>
+            </nav>
             
-            <div class="header-cta">
-                <a href="#" class="btn-discount">Get 10% Discount</a>
+            <!-- 4. DISCOUNT BUTTON (Right Corner) -->
+            <div class="header-cta" style="margin-left: auto;">
+                <a href="/discount" style="background-color: #1e3a8a; color: white; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; transition: 0.3s;">
+                    Get 10% Discount
+                </a>
             </div>
+
         </div>
     </header>
 
@@ -65,20 +72,20 @@
             <div class="footer-col">
                 <h4>Useful Links</h4>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Services</a></li>
-                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Portfolio</a></li>
                 </ul>
             </div>
             
             <div class="footer-col">
                 <h4>Our Services</h4>
                 <ul>
-                    <li><a href="#">Web Development</a></li>
-                    <li><a href="#">Graphic Design</a></li>
-                    <li><a href="#">Digital Marketing</a></li>
-                    <li><a href="#">IT Consultancy</a></li>
+                    <li><a href="#services">Web Development</a></li>
+                    <li><a href="#services">Graphic Design</a></li>
+                    <li><a href="#services">Digital Marketing</a></li>
+                    <li><a href="#services">IT Consultancy</a></li>
                 </ul>
             </div>
             
