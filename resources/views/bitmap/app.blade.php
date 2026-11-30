@@ -7,7 +7,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- Google Font for that modern look -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/bitmap.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/bitmap.css') }}?v=10">
 </head>
 <body id="top">
 
@@ -55,7 +55,84 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bitmap-footer">
+     <style>
+    /* FORCE FOOTER STYLES */
+    #main-footer {
+        background-color: #0b1120 !important;
+        color: #94a3b8 !important;
+        padding: 80px 0 30px !important;
+        border-top: 4px solid #3b82f6 !important;
+        width: 100% !important;
+        display: block !important;
+    }
+    #main-footer .container.footer-grid {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
+        gap: 40px !important;
+        max-width: 1200px !important;
+        margin: 0 auto 50px auto !important;
+        padding: 0 20px !important;
+    }
+    #main-footer .footer-col h4 {
+        color: #ffffff !important;
+        font-size: 18px !important;
+        margin-bottom: 25px !important;
+        font-weight: 700 !important;
+        border-bottom: 2px solid #3b82f6;
+        padding-bottom: 10px;
+    }
+    #main-footer .footer-col p,
+    #main-footer .contact-list li {
+        color: #94a3b8 !important;
+        font-size: 15px !important;
+        line-height: 1.8 !important;
+    }
+    #main-footer .footer-col ul {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #main-footer .footer-col ul li {
+        margin-bottom: 12px !important;
+    }
+    #main-footer .footer-col ul li a {
+        color: #94a3b8 !important;
+        text-decoration: none !important;
+        font-size: 15px !important;
+    }
+    #main-footer .footer-col ul li a:hover {
+        color: #3b82f6 !important;
+    }
+    #main-footer .social-links a {
+        display: inline-flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border-radius: 50% !important;
+        margin-right: 10px !important;
+        text-decoration: none !important;
+    }
+    #main-footer .contact-list li {
+        display: flex !important;
+        gap: 15px !important;
+        align-items: flex-start !important;
+    }
+    #main-footer .contact-list i {
+        color: #3b82f6 !important;
+        margin-top: 5px !important;
+    }
+    #main-footer .footer-bottom {
+        text-align: center !important;
+        border-top: 1px solid #1e293b !important;
+        padding-top: 25px !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+    }
+</style>
+    <footer id="main-footer" class="bitmap-footer">
         <div class="container footer-grid">
             <div class="footer-col">
                 <div class="logo" style="margin-bottom: 20px;">

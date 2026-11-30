@@ -36,8 +36,10 @@
 
 <!-- SECTION 2: ABOUT -->
 <section class="about-section" id="about" style="padding: 100px 0; background-color: #ffffff;">
-    <div class="container" style="display: flex; justify-content: center; text-align: center;">
-        <div class="about-content" style="max-width: 800px;">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 50px;">
+        
+        <!-- Left Side: Text -->
+        <div class="about-content" style="width: 50%; text-align: left;">
             <h5 style="color: #3b82f6; font-size: 14px; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase;">ABOUT OUR COMPANY</h5>
             <h2 style="font-size: 42px; font-weight: 700; color: #0f172a; margin-bottom: 25px;">Digitalizing your business is our passion.</h2>
             <p style="color: #64748b; font-size: 17px; line-height: 1.8; margin-bottom: 50px;">BITS is a creatively driven integrated Business Consulting, Advertising agency and IT company located in Narayangarh that creates high-impact business solutions for both traditional and digital media to its clients.</p>
@@ -57,6 +59,12 @@
                 </div>
             </div>
         </div>
+
+        <!-- Right Side: New Image -->
+        <div class="about-image" style="width: 50%;">
+            <img src="{{ asset('images/about.jpg') }}" alt="About BITS" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+
     </div>
 </section>
 
@@ -99,16 +107,37 @@
         </div>
         <div class="projects-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;">
             <div style="background: #f8fafc; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-                <div style="height: 200px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: bold;">Project Image</div>
+                <img src="{{ asset('images/project-1.jpg') }}" alt="E-Commerce" style="width: 100%; height: 200px; object-fit: cover;">
                 <div style="padding: 20px; text-align: left;"><h3 style="color: #0f172a; margin-bottom: 10px;">E-Commerce Website</h3><p style="color: #64748b; font-size: 14px;">A fully functional online store built with Laravel.</p></div>
             </div>
             <div style="background: #f8fafc; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-                <div style="height: 200px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: bold;">Project Image</div>
+                <img src="{{ asset('images/project-2.jpg') }}" alt="Corporate Branding" style="width: 100%; height: 200px; object-fit: cover;">
                 <div style="padding: 20px; text-align: left;"><h3 style="color: #0f172a; margin-bottom: 10px;">Corporate Branding</h3><p style="color: #64748b; font-size: 14px;">Complete graphic design and branding for a local agency.</p></div>
             </div>
             <div style="background: #f8fafc; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-                <div style="height: 200px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: bold;">Project Image</div>
+                <img src="{{ asset('images/project-3.jpg') }}" alt="Mobile App UI" style="width: 100%; height: 200px; object-fit: cover;">
                 <div style="padding: 20px; text-align: left;"><h3 style="color: #0f172a; margin-bottom: 10px;">Mobile App UI</h3><p style="color: #64748b; font-size: 14px;">Modern UI/UX design for an iOS and Android app.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW SECTION: TEAM MEMBERS -->
+<section class="team-section" id="team" style="padding: 100px 0; background-color: #f8fafc; text-align: center;">
+    <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-size: 36px; color: #0f172a; margin-bottom: 10px;">Meet Our Team</h2>
+            <p style="color: #64748b; font-size: 16px;">The faces behind the success of Bitmap I.T. Solution.</p>
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: center;">
+            <div style="width: 80%; max-width: 800px; position: relative;">
+                <img src="{{ asset('images/team.jpg') }}" alt="Our Team" style="width: 100%; border-radius: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.15);">
+                
+                <div style="position: absolute; bottom: -20px; left: 20px; right: 20px; background: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid #3b82f6;">
+                    <h3 style="color: #0f172a; margin-bottom: 5px;">Dedicated Professionals</h3>
+                    <p style="color: #64748b; font-size: 14px;">Always ready to go the extra mile for your business.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -137,14 +166,14 @@
 </section>
 
 <!-- SECTION 7: CALL TO ACTION (CONTACT) -->
-<section class="cta-section" id="contact" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); padding: 80px 0; text-align: center; color: white; position: relative; overflow: hidden;">
+<section class="cta-section" id="contact" style="background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(37, 99, 235, 0.9)), url('{{ asset('images/contact-bg.jpg') }}'); background-size: cover; background-position: center; padding: 100px 0; text-align: center; color: white; position: relative; overflow: hidden;">
     <div class="container" style="position: relative; z-index: 2; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
-        <a href="#contact" style="text-decoration: none; display: inline-block; transition: opacity 0.3s ease;">
-            <h5 style="color: #bfdbfe; font-size: 14px; letter-spacing: 3px; margin-bottom: 15px; text-transform: uppercase; font-weight: 600;">WANT TO WORK WITH US?</h5>
-        </a>
-        <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 20px; line-height: 1.2;">LET THE WORLD KNOW YOU EXIST!</h2>
-        <p style="color: #e2e8f0; font-size: 16px; line-height: 1.8; margin-bottom: 40px;">Digitalise your business with attractive graphics, grow the customers and business. Get all IT related services and shift from the traditional way of business marketing to the new digital technology.</p>
-               <!-- Success Message -->
+        
+        <h5 style="color: #bfdbfe; font-size: 14px; letter-spacing: 3px; margin-bottom: 15px; text-transform: uppercase; font-weight: 600;">WANT TO WORK WITH US?</h5>
+        <h2 style="font-size: 42px; font-weight: 800; margin-bottom: 20px; line-height: 1.2; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">LET THE WORLD KNOW YOU EXIST!</h2>
+        <p style="color: #e2e8f0; font-size: 16px; line-height: 1.8; margin-bottom: 40px; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">Digitalise your business with attractive graphics, grow the customers and business. Get all IT related services and shift from the traditional way of business marketing to the new digital technology.</p>
+
+        <!-- Success Message -->
         @if(session('success'))
             <div style="background: #10b981; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; width: 100%;">
                 {{ session('success') }}
