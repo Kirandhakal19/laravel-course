@@ -1,3 +1,61 @@
+@extends('layouts.admin')
+@section('content')
+
+<!-- 3 COLORED STATS CARDS -->
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+    <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 25px; border-radius: 10px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);">
+        <div>
+            <i class="fas fa-comment-dots" style="font-size: 28px; margin-bottom: 10px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px;"></i>
+            <h4 style="font-size: 14px; font-weight: 500; margin-top: 10px;">Total Services</h4>
+        </div>
+        <h2 style="font-size: 32px; font-weight: 800;">{{ $services->count() }}</h2>
+    </div>
+    <div style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); padding: 25px; border-radius: 10px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+        <div>
+            <i class="fas fa-blog" style="font-size: 28px; margin-bottom: 10px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px;"></i>
+            <h4 style="font-size: 14px; font-weight: 500; margin-top: 10px;">Total Blogs</h4>
+        </div>
+        <h2 style="font-size: 32px; font-weight: 800;">3</h2>
+    </div>
+    <div style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); padding: 25px; border-radius: 10px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);">
+        <div>
+            <i class="fas fa-eye" style="font-size: 28px; margin-bottom: 10px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px;"></i>
+            <h4 style="font-size: 14px; font-weight: 500; margin-top: 10px;">Total Visits</h4>
+        </div>
+        <h2 style="font-size: 32px; font-weight: 800;">770K</h2>
+    </div>
+</div>
+
+<!-- CHART -->
+<div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    <div style="margin-bottom: 20px; color: #475569; font-size: 14px; font-weight: 500;">Details of Visits</div>
+    <canvas id="visitsChart" height="80"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('visitsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['2026-11-01', '2026-11-05', '2026-11-10', '2026-11-15', '2026-11-20', '2026-11-25', '2026-11-28', '2026-12-01'],
+            datasets: [{
+                label: 'Visits',
+                data: [0, 10, 15, 20, 25, 50, 80, 10],
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,3 +224,4 @@
 
 </body>
 </html>
+@endsection
