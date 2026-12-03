@@ -171,39 +171,61 @@
         oninput="searchProducts()"
     >
 
-    <div class="products">
-        <article class="product">
-            <div class="emoji">🍎</div>
-            <h3>Fresh Apples</h3>
-            <p>Sweet and crunchy apples.</p>
-            <p class="price">Rs. 250 / kg</p>
-            <button onclick="addToCart('Fresh Apples')">Add to Cart</button>
-        </article>
+    
+<div class="products">
+
+    @forelse($products as $product)
 
         <article class="product">
-            <div class="emoji">🥛</div>
-            <h3>Fresh Milk</h3>
-            <p>Daily dairy essential.</p>
-            <p class="price">Rs. 100 / litre</p>
-            <button onclick="addToCart('Fresh Milk')">Add to Cart</button>
+
+            <div class="emoji">
+                @if($product->image)
+                    <img
+                        src="{{ asset('storage/' . $product->image) }}"
+                        alt="{{ $product->name }}"
+                        style="width:100%; height:130px; object-fit:contain;"
+                    >
+                @else
+                    {{ $product->emoji ?? '🛒' }}
+                @endif
+            </div>
+
+            <h3>{{ $product->name }}</h3>
+
+            <p>{{ $product->description }}</p>
+
+            @if($product->discount > 0)
+                <p style="text-decoration:line-through;color:#888;">
+                    Rs. {{ number_format($product->price, 2) }}
+                </p>
+
+                <p class="price">
+                    Rs. {{ number_format($product->discounted_price, 2) }}
+                </p>
+            @else
+                <p class="price">
+                    Rs. {{ number_format($product->price, 2) }}
+                </p>
+            @endif
+
+            @if($product->stock > 0)
+                <button onclick="addToCart('{{ addslashes($product->name) }}')">
+                    Add to Cart
+                </button>
+            @else
+                <p style="color:red;">Out of Stock</p>
+            @endif
+
         </article>
 
-        <article class="product">
-            <div class="emoji">🥦</div>
-            <h3>Broccoli</h3>
-            <p>Fresh green vegetables.</p>
-            <p class="price">Rs. 180 / kg</p>
-            <button onclick="addToCart('Broccoli')">Add to Cart</button>
-        </article>
+    @empty
 
-        <article class="product">
-            <div class="emoji">🍞</div>
-            <h3>Fresh Bread</h3>
-            <p>Soft bread for breakfast.</p>
-            <p class="price">Rs. 80 / pack</p>
-            <button onclick="addToCart('Fresh Bread')">Add to Cart</button>
-        </article>
-    </div>
+        <p>No products available yet. Please check back soon!</p>
+
+    @endforelse
+
+</div>
+
 
     <h3 id="cart-count">🛒 Cart: 0 items</h3>
 </main>

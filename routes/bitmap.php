@@ -9,56 +9,53 @@ Route::get('/', function () {
     return 'welcome';
 });
 
-// Your untouched grocery route
-Route::get('/grocery', function () {
-    return view('grocery');
-}); 
-
-
-// This fetches the services from the database and passes them to the view
+// BITMAP HOMEPAGE
 Route::get('/bitmap', function () {
-    $services = Service::all(); 
-    return view('bitmap.home', compact('services')); 
+    $services = Service::all();
+    return view('bitmap.home', compact('services'));
 })->name('bitmap.home');
 
-
-// --- ADMIN DASHBOARD ---
-// 1. Show the form AND the list of services
+// ADMIN DASHBOARD - SHOW SERVICES
 Route::get('/admin/services', function () {
-    $services = Service::all(); // Fetch services
-    return view('admin.services', compact('services')); // Pass to view
+    $services = Service::all();
+    return view('admin.services', compact('services'));
 });
 
-// 2. Save the new service to the database
+// ADD SERVICE
 Route::post('/admin/services', function (Request $request) {
     Service::create([
         'icon' => $request->icon,
         'title' => $request->title,
         'description' => $request->description,
     ]);
+
     return redirect('/admin/services')->with('success', 'Service added successfully!');
 });
-// 3. Delete an existing service
-Route::delete('/admin/services/{service}', function (App\Models\Service $service) {
+
+// DELETE SERVICE
+Route::delete('/admin/services/{service}', function (Service $service) {
     $service->delete();
+
     return redirect('/admin/services')->with('success', 'Service deleted successfully!');
 });
 
-// 4. Update an existing service (Edit)
-Route::put('/admin/services/{service}', function (Illuminate\Http\Request $request, App\Models\Service $service) {
+// UPDATE SERVICE
+Route::put('/admin/services/{service}', function (Request $request, Service $service) {
     $service->update([
         'title' => $request->title,
         'description' => $request->description,
     ]);
+
     return redirect('/admin/services')->with('success', 'Service updated successfully!');
 });
 
-// --- DISCOUNT PAGE ---
+// DISCOUNT PAGE
 Route::get('/discount', function () {
     return view('bitmap.discount');
 });
-// --- CONTACT FORM SUBMISSION ---
-Route::post('/contact', function (Illuminate\Http\Request $request) {
+
+// CONTACT FORM SUBMISSION
+Route::post('/contact', function (Request $request) {
     $request->validate([
         'name' => 'required',
         'email' => 'required|email',
@@ -69,3 +66,13 @@ Route::post('/contact', function (Illuminate\Http\Request $request) {
 
     return redirect('/bitmap#contact')->with('success', 'Thank you! Your message has been sent successfully.');
 });
+
+// ADMIN LOGOUT
+Route::post('/admin/logout', function (Request $request) {
+    \Illuminate\Support\Facades\Auth::logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/bitmap');
+})->name('admin.logout');

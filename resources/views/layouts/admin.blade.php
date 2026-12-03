@@ -366,18 +366,35 @@
 
             <div class="header-right">
 
-                <div class="profile">
-                    <div class="profile-avatar">
-                        <i class="fas fa-user"></i>
-                    </div>
+    <div class="profile">
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
 
-                    <div class="profile-info">
-                        <strong>Administrator</strong>
-                        <small>Admin</small>
-                    </div>
-                </div>
+        <div class="profile-info">
+            <strong>Administrator</strong>
+            <small>Admin</small>
+        </div>
+    </div>
 
-            </div>
+    <!-- LOGOUT BUTTON -->
+    <form action="{{ route('admin.logout') }}" method="POST">
+        @csrf
+        <button type="submit" style="
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        ">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </form>
+
+</div>
 
         </header>
 

@@ -7,9 +7,17 @@ use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
+        web: __DIR__.'/../routes/bitmap.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            \Illuminate\Support\Facades\Route::middleware('web')
+                ->group(base_path('routes/bitmap.php'));
+            \Illuminate\Support\Facades\Route::middleware('web')
+                ->group(base_path('routes/grocery.php'));
+            \Illuminate\Support\Facades\Route::middleware('web')
+                ->group(base_path('routes/maternity.php')); 
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
