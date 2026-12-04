@@ -41,8 +41,8 @@ class Product extends Model
     protected function casts(): array
     {
         return [
-            'price' => 'decimal:2',
-            'discount' => 'decimal:2',
+            'price' => 'float',
+            'discount' => 'float',
             'stock' => 'integer',
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
@@ -102,23 +102,19 @@ class Product extends Model
     public function getDiscountedPriceAttribute(): float
     {
         return round(
-            (float) $this->price *
-            (1 - ((float) $this->discount / 100)),
+            $this->price * (1 - ($this->discount / 100)),
             2
         );
     }
 
     public function getDiscountAmountAttribute(): float
     {
-        return round(
-            (float) $this->price - $this->discounted_price,
-            2
-        );
+        return round($this->price - $this->discounted_price, 2);
     }
 
     public function getHasDiscountAttribute(): bool
     {
-        return (float) $this->discount > 0;
+        return $this->discount > 0;
     }
 
     /*
