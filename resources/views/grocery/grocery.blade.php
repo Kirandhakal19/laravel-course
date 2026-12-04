@@ -373,8 +373,6 @@
             </p>
         @endforelse
     </div>
-
-    <h3 id="cart-count">🛒 Cart: 0 items</h3>
 </main>
 
 <footer id="contact">
