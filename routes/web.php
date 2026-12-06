@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/grocery');
 });
 
 Route::get('/dashboard', function () {
@@ -17,4 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+// Load your custom websites
+require __DIR__.'/bitmap.php';
+require __DIR__.'/grocery.php';
+require __DIR__.'/maternity.php';

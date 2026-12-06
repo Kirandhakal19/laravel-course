@@ -4,11 +4,6 @@ use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Default welcome route
-Route::get('/', function () {
-    return 'welcome';
-});
-
 // BITMAP HOMEPAGE
 Route::get('/bitmap', function () {
     $services = Service::all();
