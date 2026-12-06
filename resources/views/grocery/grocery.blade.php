@@ -570,23 +570,6 @@
                     : 'none';
         });
     }
-    // ADD THE DROPDOWN CODE HERE
-    const userMenuBtn = document.getElementById('userMenuBtn');
-    const userDropdown = document.getElementById('userDropdown');
-
-    if (userMenuBtn) {
-        userMenuBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            userDropdown.style.display = userDropdown.style.display === 'none' ? 'block' : 'none';
-        });
-
-        // Close dropdown if clicked outside
-        document.addEventListener('click', function(e) {
-            if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
-                userDropdown.style.display = 'none';
-            }
-        });
-    }
         // Sidebar Toggle
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('open');
