@@ -20,7 +20,7 @@
         header {
             background: #197443;
             color: white;
-            padding: 22px 8%;
+            padding: 15px 2%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -187,7 +187,6 @@
             color: white;
             margin-top: 35px;
         }
-/
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(30px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -374,6 +373,7 @@
         .header-left {
             display: flex;
             align-items: center;
+            gap: 10px;
         }
         @media (max-width: 600px) {
             .hero h2 { font-size: 30px; }
@@ -439,6 +439,9 @@
             <div style="border-top: 1px solid #edf2ea; margin: 10px 0; padding-top: 10px;"></div>
             <a href="{{ route('dashboard') }}">Dashboard</a>
             <a href="{{ route('profile.edit') }}">Profile Settings</a>
+                        @if(auth()->user()->is_admin)
+                <a href="{{ route('admin.dashboard') }}" style="color: #197443; font-weight: bold;">⚙️ Admin Panel</a>
+            @endif
             <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
                 @csrf
                 <button type="submit" style="color: #c0392b;">Logout</button>

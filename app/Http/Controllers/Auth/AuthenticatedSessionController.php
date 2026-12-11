@@ -28,7 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/grocery');
+        // Changed this line to redirect to the dashboard route
+        return redirect()->intended(route('dashboard'));
     }
 
     /**

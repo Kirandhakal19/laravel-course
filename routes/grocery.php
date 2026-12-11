@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Product;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
@@ -16,7 +17,6 @@ use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 
-// DASHBOARD ROUTE
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -34,32 +34,6 @@ Route::get('/grocery', function (Request $request) {
 
     return view('grocery.grocery', compact('products', 'categories'));
 })->name('grocery.home');
-
-// ADMIN PRODUCTS PAGE
-Route::get('/admin/products', function () {
-    $products = Product::all();
-    return view('grocery.admin.products', compact('products'));
-});
-
-// ADD PRODUCT
-Route::post('/admin/products', function (Request $request) {
-    Product::create([
-        'name' => $request->name,
-        'category' => $request->category ?? 'general',
-        'emoji' => $request->emoji,
-        'description' => $request->description,
-        'price' => $request->price,
-        'stock' => $request->stock ?? 10,
-    ]);
-
-    return redirect('/admin/products')->with('success', 'Product added successfully!');
-});
-
-// DELETE PRODUCT
-Route::delete('/admin/products/{product}', function (Product $product) {
-    $product->delete();
-    return redirect('/admin/products')->with('success', 'Product deleted successfully!');
-});
 
 // PRODUCT DETAIL PAGE
 Route::get('/product/{product}', function (Product $product) {
@@ -100,8 +74,10 @@ Route::middleware('auth')->group(function () {
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::get('/payment/esewa/success', [CheckoutController::class, 'esewaSuccess'])->name('payment.esewa.success');
+Route::get('/payment/esewa/failure', [CheckoutController::class, 'esewaFailure'])->name('payment.esewa.failure');
     
-    // ADDED PROFILE ROUTES HERE
+    // PROFILE ROUTES
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -110,4 +86,87 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+    
+    // MY ORDERS
+    Route::get('/my-orders', function () {
+        $orders = Order::where('user_id', auth()->id())->latest()->get();
+        return view('grocery.my-orders', compact('orders'));
+    })->name('orders.index');
+}); 
+
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    
+    // 1. Admin Dashboard
+    Route::get('/dashboard', function () {
+        // Variables match your view exactly
+        $totalSales = Order::where('payment_status', 'paid')->sum('total');
+        $totalOrders = Order::count();
+        $totalProducts = Product::count();
+        $pendingOrders = Order::where('status', 'pending')->count();
+        $recentOrders = Order::with('user')->latest()->take(5)->get();
+        
+        return view('admin.dashboard', compact('totalSales', 'totalOrders', 'totalProducts', 'pendingOrders', 'recentOrders'));
+    })->name('admin.dashboard');
+        // 3. Manage Orders
+    Route::get('/orders', function () {
+        $orders = Order::with('user')->latest()->get();
+        return view('admin.orders', compact('orders'));
+    })->name('admin.orders.index');
+
+    // 4. Update Order Status
+    Route::patch('/orders/{order}/status', function (Request $request, Order $order) {
+        $order->update(['status' => $request->status]);
+        return redirect()->back()->with('success', 'Order status updated!');
+    })->name('admin.orders.update');
+
+    // 2. Manage Products
+    Route::get('/products', function () {
+        $products = Product::all();
+        return view('admin.products', compact('products'));
+    })->name('admin.products.index');
+
+    // 3. Add Product
+        // 3. Add Product
+    Route::post('/products', function (Request $request) {
+        // 1. Validate the incoming data
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'category' => 'required|string',
+            'price' => 'required|numeric',
+            'stock' => 'required|integer',
+            'description' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048' // Max 2MB
+        ]);
+
+        // 2. Handle the Image Upload
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            // Create a unique name like: 1700000000_apple.jpg
+            $imageName = time() . '_' . $image->getClientOriginalName();
+            // Move the image to public/images/grocery
+            $image->move(public_path('images/grocery'), $imageName);
+            // The path we save to the database
+            $imagePath = 'images/grocery/' . $imageName;
+        }
+
+        // 3. Save to Database
+        Product::create([
+            'name' => $request->name,
+            'category' => $request->category,
+            'price' => $request->price,
+            'stock' => $request->stock,
+            'description' => $request->description,
+            'image' => $imagePath, 
+            'is_active' => true,
+        ]);
+
+        return redirect()->back()->with('success', 'Product added successfully!');
+    })->name('admin.products.store');
+
+    // 4. Delete Product
+    Route::delete('/products/{product}', function (Product $product) {
+        $product->delete();
+        return redirect()->back()->with('success', 'Product deleted successfully!');
+    })->name('admin.products.destroy');
 });

@@ -105,14 +105,14 @@
 
         <div class="cart-summary">
             <h3>Grand Total: <span class="total-price">Rs. {{ number_format($total, 2) }}</span></h3>
-            <a href="#" class="btn-checkout" onclick="alert('Checkout system is coming in Phase 5!')">Proceed to Checkout</a>
+            <a href="{{ route('checkout.index') }}" class="btn-checkout">Proceed to Checkout</a>
         </div>
     @else
         <div style="text-align:center; padding: 50px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05);">
             <div style="font-size: 60px; margin-bottom: 20px;">🛒</div>
             <h3>Your cart is empty</h3>
             <p style="color:#666;">Looks like you haven't added anything yet.</p>
-            <a href="{{ route('grocery.home') }}" class="btn-checkout" style="margin-top:20px;">Start Shopping</a>
+            <a href="{{ route('checkout.index') }}" class="btn-checkout">Proceed to Checkout</a>
         </div>
     @endif
 </main>
