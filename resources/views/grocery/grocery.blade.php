@@ -578,6 +578,30 @@
         document.getElementById('sidebar').classList.toggle('open');
         document.getElementById('sidebarOverlay').classList.toggle('open');
     }
+        // User Dropdown Toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdown = document.getElementById('userDropdown');
+
+        if (userMenuBtn) {
+            userMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Toggle display between none and block
+                if (userDropdown.style.display === 'none' || userDropdown.style.display === '') {
+                    userDropdown.style.display = 'block';
+                } else {
+                    userDropdown.style.display = 'none';
+                }
+            });
+        }
+
+        // Close dropdown if clicked outside
+        window.addEventListener('click', function(e) {
+            if (userMenuBtn && !userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+                userDropdown.style.display = 'none';
+            }
+        });
+    });
 </script>
 
 </body>

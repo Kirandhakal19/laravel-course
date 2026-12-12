@@ -16,11 +16,15 @@
     </head>
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+            
+            <!-- LOGO SECTION START -->
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <a href="/grocery" style="display: flex; flex-direction: column; align-items: center; text-decoration: none;">
+                    <img src="{{ asset('images/grocery/logo.svg') }}" alt="FreshMart Logo" style="height: 80px; width: auto;">
+                    <span style="color: #197443; font-size: 28px; font-weight: bold; margin-top: 10px;">FreshMart</span>
                 </a>
             </div>
+            <!-- LOGO SECTION END -->
 
             <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
                 {{ $slot }}

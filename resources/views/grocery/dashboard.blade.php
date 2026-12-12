@@ -51,7 +51,7 @@
 <body>
 
 <header>
-    <!-- REPLACE src WITH YOUR ACTUAL LOGO PATH -->
+
     <a href="{{ route('grocery.home') }}" class="logo-container">
         <img src="{{ asset('images/grocery/logo.webp') }}" alt="FreshMart Logo">
         <span>FreshMart</span>

@@ -40,10 +40,14 @@
 <body>
 
 <header>
-    <h1>🥬 FreshMart</h1>
-    <nav>
+    <a href="{{ route('grocery.home') }}" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: white;">
+        <img src="{{ asset('images/grocery/logo.svg') }}" alt="FreshMart Logo" style="height: 40px; width: auto;">
+        <span style="font-size: 22px; font-weight: bold;">FreshMart</span>
+    </a>
+    <nav style="display: flex; align-items: center; gap: 20px;">
         <a href="{{ route('grocery.home') }}">Home</a>
         <a href="{{ route('grocery.home') }}#products">Products</a>
+        <a href="{{ route('dashboard') }}">Dashboard</a>
         <a href="{{ route('cart.index') }}">🛒 Cart</a>
     </nav>
 </header>

@@ -17,9 +17,11 @@ use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 
+// USER DASHBOARD (
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    $orders = Order::where('user_id', auth()->id())->latest()->take(5)->get();
+    return view('grocery.dashboard', compact('orders'));
+})->middleware(['auth'])->name('dashboard');
 
 // GROCERY HOMEPAGE
 Route::get('/grocery', function (Request $request) {
