@@ -156,32 +156,58 @@
                 @endif
             </div>
 
+         <!-- Stock Status & Warning -->
             <div class="stock-status">
                 @if($product->is_in_stock)
                     <span class="in-stock">● In Stock ({{ $product->stock }} available)</span>
+                    
+                    @if($product->stock < 5)
+                        <p style="color: #c0392b; font-size: 14px; margin-top: 5px; font-weight: bold;">
+                            ⚠️ Only {{ $product->stock }} left in stock - order soon!
+                        </p>
+                    @endif
                 @else
                     <span class="out-stock">● Out of Stock</span>
                 @endif
             </div>
-
-            <div class="action-row">
-                <div class="qty-selector">
-                    <button class="qty-btn" onclick="updateQty(-1)">-</button>
-                    <input type="number" id="qty" class="qty-input" value="1" min="1" max="{{ $product->stock }}">
-                    <button class="qty-btn" onclick="updateQty(1)">+</button>
-                </div>
+                        @auth
+                @php
+                    $isWishlisted = DB::table('wishlists')->where('user_id', auth()->id())->where('product_id', $product->id)->exists();
+                @endphp
                 
-                <form action="{{ route('cart.add', $product) }}" method="POST" class="action-row" style="margin-top: 30px;">
+                <div style="margin-bottom: 15px;">
+                    @if($isWishlisted)
+                        <form action="{{ route('wishlist.remove', $product) }}" method="POST" style="display: inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 24px; color: #e74c3c;">
+                                ❤️ Remove from Wishlist
+                            </button>
+                        </form>
+                    @else
+                        <form action="{{ route('wishlist.add', $product) }}" method="POST" style="display: inline;">
+                            @csrf
+                            <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 24px; color: #999;">
+                                🤍 Add to Wishlist
+                            </button>
+                        </form>
+                    @endif
+                </div>
+            @endauth
+            <!-- Add to Cart Form -->
+            <form action="{{ route('cart.add', $product) }}" method="POST" class="action-row">
                 @csrf
                 <div class="qty-selector">
-                <button type="button" class="qty-btn" onclick="updateQty(-1)">-</button>
-                <input type="number" name="quantity" id="qty" class="qty-input" value="1" min="1" max="{{ $product->stock }}">
-                <button type="button" class="qty-btn" onclick="updateQty(1)">+</button>
-    </div>
-    <button type="submit" class="btn-add-cart" {{ $product->is_out_of_stock ? 'disabled' : '' }}>
-        {{ $product->is_out_of_stock ? 'Out of Stock' : 'Add to Cart' }}
-    </button>
-</form>
+                    <!-- Changed to match your script function names -->
+                    <button type="button" class="qty-btn" onclick="decrementQty()">-</button>
+                    <input type="number" name="quantity" id="qty" class="qty-input" value="1" min="1" max="{{ $product->stock }}">
+                    <button type="button" class="qty-btn" onclick="incrementQty()">+</button>
+                </div>
+                
+                <button type="submit" class="btn-add-cart" {{ $product->is_in_stock ? '' : 'disabled' }}>
+                    {{ $product->is_in_stock ? 'Add to Cart' : 'Out of Stock' }}
+                </button>
+            </form>
             </div>
         </div>
     </div>
@@ -215,21 +241,17 @@
 </footer>
 
 <script>
-    function updateQty(change) {
-        const input = document.getElementById('qty');
-        let current = parseInt(input.value);
-        let max = parseInt(input.max);
-        
-        let newValue = current + change;
-        
-        if (newValue >= 1 && newValue <= max) {
-            input.value = newValue;
+    function incrementQty() {
+        let qty = document.getElementById('qty');
+        if (parseInt(qty.value) < parseInt(qty.max)) {
+            qty.value = parseInt(qty.value) + 1;
         }
     }
-
-    function addToCart() {
-        const qty = document.getElementById('qty').value;
-        alert('Added ' + qty + ' items to cart! (Cart database logic comes next)');
+    function decrementQty() {
+        let qty = document.getElementById('qty');
+        if (parseInt(qty.value) > 1) {
+            qty.value = parseInt(qty.value) - 1;
+        }
     }
 </script>
 

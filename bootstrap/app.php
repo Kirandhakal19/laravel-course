@@ -19,8 +19,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->group(base_path('routes/maternity.php')); 
         },
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
+        ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'is_admin' => \App\Http\Middleware\IsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

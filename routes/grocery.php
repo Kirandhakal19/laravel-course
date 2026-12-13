@@ -22,19 +22,33 @@ Route::get('/dashboard', function () {
     $orders = Order::where('user_id', auth()->id())->latest()->take(5)->get();
     return view('grocery.dashboard', compact('orders'));
 })->middleware(['auth'])->name('dashboard');
-
 // GROCERY HOMEPAGE
 Route::get('/grocery', function (Request $request) {
+    // 1. Normal Products
     $query = Product::where('is_active', true)->inStock();
-
     if ($request->has('category') && $request->category != 'all') {
         $query->inCategory($request->category);
     }
-
     $products = $query->latest()->take(12)->get();
     $categories = Product::where('is_active', true)->distinct()->pluck('category');
 
-    return view('grocery.grocery', compact('products', 'categories'));
+    // 2. Featured Products
+    $featuredProducts = Product::where('is_featured', 1)
+        ->where('is_active', 1)
+        ->take(6)
+        ->get();
+
+    // 3. Popular Products
+    $popularProducts = Product::where('is_active', true)
+        ->inStock()
+        ->withCount(['orderItems as total_sold' => function ($query) {
+            $query->select(\Illuminate\Support\Facades\DB::raw('sum(quantity)'));
+        }])
+        ->orderBy('total_sold', 'desc')
+        ->take(4)
+        ->get();
+
+    return view('grocery.grocery', compact('products', 'categories', 'featuredProducts', 'popularProducts'));
 })->name('grocery.home');
 
 // PRODUCT DETAIL PAGE
@@ -77,8 +91,10 @@ Route::middleware('auth')->group(function () {
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/payment/esewa/success', [CheckoutController::class, 'esewaSuccess'])->name('payment.esewa.success');
-Route::get('/payment/esewa/failure', [CheckoutController::class, 'esewaFailure'])->name('payment.esewa.failure');
-    
+    Route::get('/payment/esewa/failure', [CheckoutController::class, 'esewaFailure'])->name('payment.esewa.failure');
+     Route::get('/wishlist', [\App\Http\Controllers\WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/add/{product}', [\App\Http\Controllers\WishlistController::class, 'add'])->name('wishlist.add');
+    Route::delete('/wishlist/remove/{product}', [\App\Http\Controllers\WishlistController::class, 'remove'])->name('wishlist.remove');
     // PROFILE ROUTES
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -96,7 +112,7 @@ Route::get('/payment/esewa/failure', [CheckoutController::class, 'esewaFailure']
     })->name('orders.index');
 }); 
 
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
     
     // 1. Admin Dashboard
     Route::get('/dashboard', function () {
@@ -106,8 +122,25 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
         $totalProducts = Product::count();
         $pendingOrders = Order::where('status', 'pending')->count();
         $recentOrders = Order::with('user')->latest()->take(5)->get();
+                // --- CHART DATA START ---
+        $salesData = [];
+        $salesLabels = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date = now()->subDays($i);
+            $salesLabels[] = $date->format('M d');
+            $salesData[] = Order::whereDate('created_at', $date)->sum('total');
+        }
+                $categories = Product::select('category', \Illuminate\Support\Facades\DB::raw('count(*) as count'))
+            ->groupBy('category')
+            ->pluck('count', 'category');
         
-        return view('admin.dashboard', compact('totalSales', 'totalOrders', 'totalProducts', 'pendingOrders', 'recentOrders'));
+        $categoryLabels = $categories->keys();
+        $categoryData = $categories->values();
+
+        return view('admin.dashboard', compact(
+            'totalSales', 'totalOrders', 'totalProducts', 'pendingOrders', 'recentOrders',
+            'salesLabels', 'salesData', 'categoryLabels', 'categoryData'
+        ));
     })->name('admin.dashboard');
         // 3. Manage Orders
     Route::get('/orders', function () {

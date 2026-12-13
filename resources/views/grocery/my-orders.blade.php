@@ -73,6 +73,38 @@
                     <p><strong>Payment Method:</strong> {{ strtoupper($order->payment_method) }} ({{ ucfirst($order->payment_status) }})</p>
                     <p><strong>Delivery Address:</strong> {{ $order->address }}</p>
                 </div>
+                               <div style="margin-top: 20px; border-top: 1px dashed #edf2ea; padding-top: 20px;">
+                    <p style="font-size: 14px; font-weight: bold; margin-bottom: 15px; color: #666;">Order Tracking</p>
+                    
+                    <div style="display: flex; justify-content: space-between; position: relative; margin-bottom: 10px;">
+                        <div style="position: absolute; top: 10px; left: 10%; right: 10%; height: 4px; background: #edf2ea; z-index: 1;"></div>
+                        
+                        @php
+                            $progress = 10;
+                            if($order->status == 'processing') $progress = 50;
+                            if($order->status == 'shipped') $progress = 75;
+                            if($order->status == 'delivered') $progress = 100;
+                        @endphp
+                        <div style="position: absolute; top: 10px; left: 10%; width: {{ $progress }}%; max-width: 80%; height: 4px; background: #197443; z-index: 2; transition: 0.3s;"></div>
+
+                        <div style="z-index: 3; text-align: center; width: 25%;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #197443; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 12px;">✓</div>
+                            <span style="font-size: 12px; font-weight: bold; color: #197443;">Placed</span>
+                        </div>
+                        <div style="z-index: 3; text-align: center; width: 25%;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: {{ in_array($order->status, ['processing', 'shipped', 'delivered']) ? '#197443' : '#edf2ea' }}; color: {{ in_array($order->status, ['processing', 'shipped', 'delivered']) ? 'white' : '#666' }}; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 12px;">{{ in_array($order->status, ['processing', 'shipped', 'delivered']) ? '✓' : '2' }}</div>
+                            <span style="font-size: 12px; font-weight: bold; color: {{ in_array($order->status, ['processing', 'shipped', 'delivered']) ? '#197443' : '#666' }};">Processing</span>
+                        </div>
+                        <div style="z-index: 3; text-align: center; width: 25%;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: {{ in_array($order->status, ['shipped', 'delivered']) ? '#197443' : '#edf2ea' }}; color: {{ in_array($order->status, ['shipped', 'delivered']) ? 'white' : '#666' }}; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 12px;">{{ in_array($order->status, ['shipped', 'delivered']) ? '✓' : '3' }}</div>
+                            <span style="font-size: 12px; font-weight: bold; color: {{ in_array($order->status, ['shipped', 'delivered']) ? '#197443' : '#666' }};">Shipped</span>
+                        </div>
+                        <div style="z-index: 3; text-align: center; width: 25%;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: {{ $order->status == 'delivered' ? '#197443' : '#edf2ea' }}; color: {{ $order->status == 'delivered' ? 'white' : '#666' }}; display: flex; align-items: center; justify-content: center; margin: 0 auto 5px; font-size: 12px;">{{ $order->status == 'delivered' ? '✓' : '4' }}</div>
+                            <span style="font-size: 12px; font-weight: bold; color: {{ $order->status == 'delivered' ? '#197443' : '#666' }};">Delivered</span>
+                        </div>
+                    </div>
+                </div> 
             </div>
         @endforeach
     @endif

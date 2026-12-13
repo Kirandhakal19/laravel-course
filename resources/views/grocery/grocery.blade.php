@@ -464,7 +464,34 @@
         <img src="{{ asset('images/grocery/hero-graphic.png') }}" alt="Fresh Groceries">
     </div>
 </section>
-
+<!-- FEATURED PRODUCTS -->
+@if(isset($featuredProducts) && $featuredProducts->count() > 0)
+<section class="container" style="padding-bottom: 0;">
+    <h2>⭐ Featured Products</h2>
+    <p>Handpicked items just for you.</p>
+    <div class="products">
+        @foreach($featuredProducts as $product)
+            <article class="product">
+                <a href="{{ route('product.show', $product) }}" style="text-decoration: none; color: inherit;">
+                    <div class="emoji">
+                        @if($product->image)
+                            <img src="{{ asset($product->image) }}" alt="{{ $product->name }}">
+                        @else
+                            {{ $product->emoji ?: '🛒' }}
+                        @endif
+                    </div>
+                    <h3>{{ $product->name }}</h3>
+                </a>
+                <p class="price">Rs. {{ number_format($product->discounted_price, 2) }}</p>
+                <form action="{{ route('cart.add', $product) }}" method="POST" style="margin: 0;">
+                    @csrf
+                    <button type="submit">Add to Cart</button>
+                </form>
+            </article>
+        @endforeach
+    </div>
+</section>
+@endif
 <main class="container" id="products">
     <h2>Our Popular Products</h2>
     <p>Fresh picks for your everyday needs.</p>
@@ -541,7 +568,6 @@
         @endforelse
     </div>
 </main>
-
 <footer id="contact">
     <p>FreshMart Grocery Store</p>
     <p>Fresh food for every home ❤️</p>

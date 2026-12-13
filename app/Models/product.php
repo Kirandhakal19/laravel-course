@@ -272,4 +272,14 @@ class Product extends Model
               ->orWhere('sku', 'LIKE', "%{$search}%");
         });
     }
+        /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }
