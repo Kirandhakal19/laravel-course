@@ -7,6 +7,8 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderConfirmation;
 
 class CheckoutController extends Controller
 {
@@ -18,12 +20,18 @@ class CheckoutController extends Controller
             return redirect()->route('grocery.home')->with('error', 'Your cart is empty!');
         }
 
-        $total = 0;
+        $subtotal = 0;
         foreach($cart as $item) {
-            $total += $item['price'] * $item['quantity'];
+            $subtotal += $item['price'] * $item['quantity'];
         }
 
-        return view('grocery.checkout', compact('cart', 'total'));
+        $shippingFee = \App\Models\Setting::get('shipping_fee', 100);
+        $freeThreshold = \App\Models\Setting::get('free_shipping_threshold', 1000);
+
+        $shipping = ($subtotal >= $freeThreshold) ? 0 : $shippingFee;
+        $total = $subtotal + $shipping;
+
+        return view('grocery.checkout', compact('cart', 'total', 'subtotal', 'shipping'));
     }
 
     public function store(Request $request)
@@ -40,10 +48,16 @@ class CheckoutController extends Controller
             return redirect()->route('grocery.home');
         }
 
-        $total = 0;
+        $subtotal = 0;
         foreach($cart as $item) {
-            $total += $item['price'] * $item['quantity'];
+            $subtotal += $item['price'] * $item['quantity'];
         }
+
+        $shippingFee = \App\Models\Setting::get('shipping_fee', 100);
+        $freeThreshold = \App\Models\Setting::get('free_shipping_threshold', 1000);
+
+        $shipping = ($subtotal >= $freeThreshold) ? 0 : $shippingFee;
+        $total = $subtotal + $shipping;
 
         try {
             DB::beginTransaction();
@@ -77,6 +91,11 @@ class CheckoutController extends Controller
             }
 
             DB::commit();
+
+            // Send Order Confirmation Email
+            if ($order->user && $order->user->email) {
+                Mail::to($order->user->email)->send(new OrderConfirmation($order));
+            }
 
             // Clear the cart
             session()->forget('cart');

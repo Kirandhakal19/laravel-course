@@ -74,7 +74,7 @@
         </form>
     </div>
 
-    <div class="order-summary">
+        <div class="order-summary">
         <h2>Order Summary</h2>
         @foreach($cart as $item)
             <div class="summary-item">
@@ -82,6 +82,15 @@
                 <span>Rs. {{ number_format($item['price'] * $item['quantity'], 2) }}</span>
             </div>
         @endforeach
+        
+        <div class="summary-item">
+            <span>Subtotal</span>
+            <span>Rs. {{ number_format($subtotal, 2) }}</span>
+        </div>
+        <div class="summary-item">
+            <span>Shipping</span>
+            <span>{{ $shipping > 0 ? 'Rs. ' . number_format($shipping, 2) : 'FREE' }}</span>
+        </div>
         <div class="summary-total">
             <span>Total</span>
             <span>Rs. {{ number_format($total, 2) }}</span>

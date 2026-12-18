@@ -57,7 +57,7 @@
         <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'active' : '' }}">Manage Products</a>
         <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">Manage Orders</a>
         <a href="{{ route('grocery.home') }}" target="_blank">View Storefront ↗</a>
-        
+        <a href="{{ route('admin.settings') }}" class="{{ request()->routeIs('admin.settings') ? 'active' : '' }}">Shipping Settings</a>
         <form method="POST" action="{{ route('logout') }}" class="logout">
             @csrf
             <button type="submit" style="background: none; border: none; color: white; width: 100%; padding: 15px; font-weight: bold; cursor: pointer;">Logout</button>

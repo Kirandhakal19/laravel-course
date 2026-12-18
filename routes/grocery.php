@@ -111,6 +111,14 @@ Route::middleware('auth')->group(function () {
         return view('grocery.my-orders', compact('orders'));
     })->name('orders.index');
 }); 
+        // DOWNLOAD INVOICE
+    Route::get('/order/{order}/invoice', function (Order $order) {
+        if ($order->user_id !== auth()->id() && !auth()->user()->is_admin) {
+            abort(403);
+        }
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('grocery.invoice', compact('order'));
+        return $pdf->download('FreshMart-Invoice-' . $order->id . '.pdf');
+    })->name('order.invoice');
 
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
     
@@ -204,4 +212,20 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->group(function () {
         $product->delete();
         return redirect()->back()->with('success', 'Product deleted successfully!');
     })->name('admin.products.destroy');
+        // ADMIN SHIPPING SETTINGS
+    Route::get('/settings', function () {
+        $shippingFee = \App\Models\Setting::get('shipping_fee', 100);
+        $freeThreshold = \App\Models\Setting::get('free_shipping_threshold', 1000);
+        return view('admin.settings', compact('shippingFee', 'freeThreshold'));
+    })->name('admin.settings');
+
+    Route::post('/settings', function (Request $request) {
+        $request->validate([
+            'shipping_fee' => 'required|numeric|min:0',
+            'free_shipping_threshold' => 'required|numeric|min:0',
+        ]);
+        \App\Models\Setting::set('shipping_fee', $request->shipping_fee);
+        \App\Models\Setting::set('free_shipping_threshold', $request->free_shipping_threshold);
+        return redirect()->back()->with('success', 'Settings updated!');
+    })->name('admin.settings.update');
 });

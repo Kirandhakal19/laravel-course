@@ -104,6 +104,11 @@
                             <span style="font-size: 12px; font-weight: bold; color: {{ $order->status == 'delivered' ? '#197443' : '#666' }};">Delivered</span>
                         </div>
                     </div>
+                                 <div style="margin-top: 15px; text-align: right;">
+                    <a href="{{ route('order.invoice', $order->id) }}" style="background: #197443; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">
+                        📄 Download Invoice
+                    </a>
+                </div>  
                 </div> 
             </div>
         @endforeach
